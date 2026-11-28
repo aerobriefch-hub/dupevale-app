@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DupeVale ✨ — 4 Alternativas Económicas por Ingredientes INCI y Reseñas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F5',
+            blush: {
+              50: '#FDF9FA',
+              100: '#F5E6E8',
+              200: '#EAD0D4',
+              300: '#DCB3BA'
+            },
+            burgundy: {
+              700: '#68283D',
+              800: '#4A1C2B',
+              900: '#2E101A'
+            },
+            champagne: {
+              100: '#F9F3E6',
+              300: '#E5CFA3',
+              500: '#C5A059',
+              600: '#A8823B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F5;
+      color: #2E101A;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .pro-blur-content {
+      filter: blur(4.5px);
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F5; }
+    ::-webkit-scrollbar-thumb { background: #DCB3BA; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blush-200 selection:text-burgundy-900 overflow-x-hidden">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-blush-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <a href="#" onclick="resetToHome(event)" class="flex items-center gap-2.5 group shrink-0">
+        <svg viewBox="0 0 120 96" class="w-9 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="dvRoseGoldHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E5CFA3"/>
+              <stop offset="50%" stop-color="#C5A059"/>
+              <stop offset="100%" stop-color="#68283D"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 16 H40 C62 16 74 29 74 48 C74 67 62 80 40 80 H12 V75 H19 V21 H12 V16 Z M29 21 V75 H39 C55 75 63 64 63 48 C63 32 55 21 39 21 H29 Z" fill="url(#dvRoseGoldHeader)"/>
+          <path d="M52 16 H66 L85 65 L103 16 H112 L86 81 H80 L55 19 H52 V16 Z" fill="url(#dvRoseGoldHeader)"/>
+          <path d="M31 48 C31 41 42 40 53 48 C64 56 75 55 75 48 C75 41 64 40 53 48 C42 56 31 55 31 48 Z" stroke="url(#dvRoseGoldHeader)" stroke-width="4.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-burgundy-900 block leading-none">
+            DupeVale <span class="text-champagne-500">✨</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-burgundy-700/80 font-semibold hidden sm:block">
+            Live Web Search • INCI & Reviews
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- 5-Language Switcher (ES, EN, IT, FR, DE) -->
+        <div class="relative flex items-center bg-white border border-blush-200 rounded-full px-2.5 py-1.5 shadow-2xs">
+          <i class="fa-solid fa-globe text-champagne-600 text-xs mr-1.5"></i>
+          <select
+            id="lang-selector"
+            onchange="setLanguage(this.value)"
+            aria-label="Seleccionar idioma"
+            class="bg-transparent text-xs font-extrabold text-burgundy-900 focus:outline-none cursor-pointer pr-1"
+          >
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="it">IT</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+          </select>
+        </div>
+
+        <div id="plan-status-badge" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-bold text-burgundy-800"></div>
+
+        <button id="header-pro-btn" onclick="openProModal('header_cta')" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-champagne-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-burgundy-800/20 transition-all cursor-pointer">
+          <i class="fa-solid fa-crown text-champagne-300"></i>
+          <span id="header-pro-label">PRO Vitalicio · 14,99 €</span>
+        </button>
+
+        <button onclick="toggleWishlistDrawer(true)" class="relative flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-blush-50 border border-blush-200 text-burgundy-900 text-xs sm:text-sm font-semibold shadow-2xs transition-all cursor-pointer">
+          <i class="fa-solid fa-heart text-burgundy-700"></i>
+          <span id="header-wishlist-label" class="hidden lg:inline">Mis Dupes</span>
+          <span id="wishlist-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-burgundy-800 text-white text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-credits-bar" class="md:hidden bg-blush-100/90 border-t border-blush-200/80 px-4 py-1.5 text-center text-[11px] font-bold text-burgundy-800"></div>
+  </header>
+
+  <!-- HERO SEARCH -->
+  <main class="flex-1">
+    <section class="relative pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full bg-gradient-to-tr from-blush-100/80 via-champagne-100/60 to-blush-200/40 blur-3xl -z-10"></div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-blush-200 shadow-2xs text-xs font-bold text-burgundy-800 mb-5">
+          <i class="fa-solid fa-globe text-champagne-600"></i>
+          <span id="hero-badge-text">Buscador conectado en vivo • Análisis de precios en EUR (€), INCI y reseñas</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-burgundy-900 tracking-tight leading-[1.1] mb-4">
+          <span id="hero-title-1">No pagues por la etiqueta,</span> <br class="hidden sm:inline">
+          <span id="hero-title-2" class="italic text-burgundy-700">encuentra la fórmula exacta.</span>
+        </h1>
+
+        <p id="hero-subtitle" class="text-sm sm:text-base md:text-lg text-burgundy-900/75 max-w-2xl mx-auto mb-8 leading-relaxed">
+          Escribe cualquier producto viral o de lujo (por ejemplo, <em>La Prairie Skin Caviar Luxe Cream</em>). Consultamos datos web en tiempo real, ingredientes INCI, pruebas de uso y reseñas para devolverte <strong class="text-burgundy-900">4 alternativas económicas en EUR (€)</strong>.
+        </p>
+
+        <!-- Category Pills -->
+        <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-5">
+          <button id="cat-Todo" data-cat="Todo" onclick="selectCategory('Todo')" class="cat-pill active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer bg-burgundy-800 text-white shadow-sm">✨ Todo</button>
+          <button id="cat-Skincare" data-cat="Skincare" onclick="selectCategory('Skincare')" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white hover:bg-blush-100 text-burgundy-900 border border-blush-200">🧴 Skincare</button>
+          <button id="cat-Maquillaje" data-cat="Maquillaje" onclick="selectCategory('Maquillaje')" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white hover:bg-blush-100 text-burgundy-900 border border-blush-200">💄 Maquillaje</button>
+          <button id="cat-Cabello" data-cat="Cabello" onclick="selectCategory('Cabello')" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white hover:bg-blush-100 text-burgundy-900 border border-blush-200">💇‍♀️ Cabello</button>
+          <button id="cat-Perfumes" data-cat="Perfumes" onclick="selectCategory('Perfumes')" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white hover:bg-blush-100 text-burgundy-900 border border-blush-200">🌸 Perfumes</button>
+        </div>
+
+        <!-- Main Search Bar -->
+        <form id="search-form" onsubmit="handleSearchSubmit(event)" class="max-w-2xl mx-auto">
+          <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-white rounded-3xl sm:rounded-full p-2 shadow-xl shadow-burgundy-900/8 border-2 border-blush-200 focus-within:border-burgundy-700 transition-colors">
+            <div class="flex items-center flex-1 px-3 py-2 sm:py-1">
+              <i class="fa-solid fa-magnifying-glass text-burgundy-700/60 mr-3 text-base"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Ej. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap..."
+                class="w-full bg-transparent text-burgundy-900 placeholder-burgundy-900/40 text-sm sm:text-base font-medium focus:outline-none"
+                required
+              >
+              <button type="button" id="clear-search-btn" onclick="clearSearchInput()" class="hidden text-burgundy-900/40 hover:text-burgundy-800 px-2 cursor-pointer">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            </div>
+            <button type="submit" id="search-submit-btn" class="px-6 py-3.5 sm:py-3 rounded-2xl sm:rounded-full bg-gradient-to-r from-burgundy-800 to-burgundy-700 hover:from-burgundy-900 hover:to-burgundy-800 text-white font-bold text-sm sm:text-base shadow-md shadow-burgundy-800/20 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0">
+              <span id="search-btn-label">Buscar 4 Dupes</span>
+              <i class="fa-solid fa-sparkles text-champagne-300"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Trending Chips -->
+        <div class="mt-6">
+          <span id="trending-heading" class="text-[11px] font-bold uppercase tracking-widest text-burgundy-900/50 block mb-2.5">
+            🔥 Productos de lujo y virales para probar:
+          </span>
+          <div id="trending-chips" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-PHASE SCANNER -->
+    <section id="loading-section" class="hidden max-w-2xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-blush-200 shadow-xl text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blush-100 to-champagne-100 border border-champagne-300 flex items-center justify-center mx-auto mb-4 shadow-inner">
+          <i class="fa-solid fa-globe text-2xl text-burgundy-800 animate-pulse"></i>
+        </div>
+        <h2 id="loading-title" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-900 mb-1">
+          Buscando en la web y analizando fórmula...
+        </h2>
+        <p id="loading-target-name" class="text-xs sm:text-sm font-semibold text-burgundy-700 mb-6"></p>
+
+        <div class="space-y-3 text-left max-w-md mx-auto">
+          <div id="step-1" class="scan-step flex items-center gap-3 p-3 rounded-2xl bg-white border border-blush-200/80 transition-all">
+            <span class="step-icon w-7 h-7 rounded-full bg-blush-100 text-burgundy-800 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <span id="step-1-text" class="text-xs sm:text-sm font-semibold text-burgundy-900">1. Consultando precios reales en EUR (€) y fichas web...</span>
+          </div>
+          <div id="step-2" class="scan-step flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-blush-200/50 opacity-55 transition-all">
+            <span class="step-icon w-7 h-7 rounded-full bg-blush-100 text-burgundy-800 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <span id="step-2-text" class="text-xs sm:text-sm font-semibold text-burgundy-900">2. Cruzando ingredientes INCI y activos clave...</span>
+          </div>
+          <div id="step-3" class="scan-step flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-blush-200/50 opacity-55 transition-all">
+            <span class="step-icon w-7 h-7 rounded-full bg-blush-100 text-burgundy-800 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <span id="step-3-text" class="text-xs sm:text-sm font-semibold text-burgundy-900">3. Evaluando reseñas y pruebas de duración...</span>
+          </div>
+          <div id="step-4" class="scan-step flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-blush-200/50 opacity-55 transition-all">
+            <span class="step-icon w-7 h-7 rounded-full bg-blush-100 text-burgundy-800 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+            <span id="step-4-text" class="text-xs sm:text-sm font-semibold text-burgundy-900">4. Ordenando las 4 mejores alternativas en EUR (€)...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS DASHBOARD -->
+    <section id="results-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-20 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/90 border border-blush-200 rounded-2xl px-4 py-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-burgundy-900">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs">
+            <i class="fa-solid fa-check"></i>
+          </span>
+          <span id="results-found-banner"><strong>4 opciones encontradas</strong> con análisis INCI, pruebas de uso y reseñas</span>
+          <span id="search-mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-champagne-100 text-burgundy-900 border border-champagne-300"></span>
+        </div>
+        <div id="results-plan-hint" class="text-xs text-burgundy-800 font-semibold"></div>
+      </div>
+
+      <!-- Diagnostic Error Banner -->
+      <div id="search-error-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
+        <i class="fa-solid fa-triangle-exclamation text-amber-700 mt-0.5 shrink-0"></i>
+        <div id="search-error-message" class="font-medium"></div>
+      </div>
+
+      <!-- Luxury Benchmark Product Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-champagne-300/80 shadow-xl shadow-burgundy-900/5 animate-fade-up">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="orig-badge-label" class="px-3 py-1 rounded-full bg-burgundy-900 text-champagne-300 text-[11px] font-extrabold uppercase tracking-wider">Producto Original Analizado</span>
+              <span id="orig-brand" class="px-3 py-1 rounded-full bg-blush-100 text-burgundy-800 text-xs font-bold"></span>
+              <span id="orig-category" class="px-3 py-1 rounded-full bg-cream border border-blush-200 text-burgundy-900/70 text-xs font-semibold"></span>
+              <span id="orig-rating" class="px-3 py-1 rounded-full bg-champagne-100 text-champagne-600 text-xs font-bold"></span>
+            </div>
+
+            <h2 id="orig-name" class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-900 leading-tight"></h2>
+            <p id="orig-summary" class="text-sm sm:text-base text-burgundy-900/75 leading-relaxed max-w-3xl"></p>
+
+            <div class="pt-1">
+              <span id="orig-inci-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-burgundy-900/50 block mb-2">
+                🧬 Ingredientes clave (INCI) / Activos principales:
+              </span>
+              <div id="orig-ingredients" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="lg:w-80 bg-cream rounded-2xl p-5 border border-blush-200 flex flex-col justify-between gap-4 shrink-0">
+            <div>
+              <span id="orig-price-ref-label" class="text-xs font-bold uppercase tracking-wider text-burgundy-900/55">Referencia de Precio (EUR)</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="orig-price" class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900">0 €</span>
+                <span class="text-xs text-burgundy-900/60 font-semibold">EUR</span>
+              </div>
+              <p id="orig-price-note" class="text-[11px] text-burgundy-900/65 mt-1 leading-snug"></p>
+            </div>
+
+            <div id="orig-lab-metrics" class="grid grid-cols-3 gap-2 pt-2 border-t border-blush-200/80 text-center"></div>
+
+            <div class="bg-white rounded-xl p-3 border border-blush-200/70">
+              <span id="orig-reviews-heading" class="text-[10px] font-extrabold uppercase tracking-wider text-burgundy-700 block mb-1">
+                <i class="fa-solid fa-comments mr-1"></i>Síntesis de Reseñas y Pruebas
+              </span>
+              <p id="orig-review-insight" class="text-xs text-burgundy-900/80 italic leading-snug"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Dupes Heading -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
+        <div>
+          <span id="dupes-kicker" class="text-xs font-extrabold uppercase tracking-widest text-champagne-600">Selección Verificada</span>
+          <h3 id="dupes-heading" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-900">Las 4 Mejores Alternativas Económicas</h3>
+        </div>
+        <p id="dupes-subheading" class="text-xs text-burgundy-900/65">Comparativa en EUR (€) por ingredientes INCI, pruebas de uso y reseñas.</p>
+      </div>
+
+      <!-- 4 Dupes Grid -->
+      <div id="dupes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-blush-200/80 py-8 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-lg font-bold text-burgundy-900">DupeVale <span class="text-champagne-500">✨</span></span>
+        <p id="footer-tagline" class="text-xs text-burgundy-900/60 mt-0.5">Alternativas inteligentes en EUR (€) basadas en ingredientes INCI, pruebas reales y reseñas.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-burgundy-900/65">
+        <button id="footer-pro-link" onclick="openProModal('footer')" class="hover:text-burgundy-800 font-semibold underline cursor-pointer">
+          Acceso Vitalicio PRO (14,99 € pago único)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPARISON MODAL -->
+  <div id="comparison-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-blush-200 relative">
+      <button onclick="closeComparisonModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream hover:bg-blush-100 text-burgundy-900 flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- PRO PAYWALL MODAL -->
+  <div id="pro-paywall-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-900/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-champagne-300 relative">
+      <div class="bg-gradient-to-br from-burgundy-900 via-burgundy-800 to-burgundy-700 text-white p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-champagne-500/20 blur-2xl"></div>
+        <button onclick="closeProModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne-500/25 border border-champagne-300/40 text-champagne-300 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-crown"></i>
+          <span id="paywall-badge-text">Pago Único · Acceso de por Vida</span>
+        </div>
+
+        <h2 id="paywall-headline" class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Acceso Vitalicio PRO — 14,99 €</h2>
+        <p id="paywall-subheadline" class="text-xs sm:text-sm text-blush-100 mt-2 leading-relaxed">
+          Pago único · Acceso de por vida, sin suscripciones ni cargos ocultos. Desbloquea búsquedas ilimitadas y análisis INCI completos en EUR (€).
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="rounded-2xl p-5 border-2 border-burgundy-800 bg-gradient-to-br from-blush-50 via-white to-champagne-100/50 shadow-md relative">
+          <span id="paywall-card-tag" class="absolute -top-3 right-4 bg-gradient-to-r from-champagne-600 to-champagne-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs">
+            ✨ Sin Suscripciones · Pago Único
+          </span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span id="paywall-card-kicker" class="text-xs font-extrabold uppercase tracking-wider text-burgundy-800">Acceso Vitalicio PRO — 14,99 €</span>
+              <h3 id="paywall-card-title" class="font-serif text-lg font-bold text-burgundy-900 mt-0.5">Pago único · Acceso de por vida</h3>
+              <p id="paywall-card-sub" class="text-xs text-burgundy-900/70">Sin suscripciones ni cargos ocultos.</p>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 block">14,99 €</span>
+              <span id="paywall-card-forever" class="text-[11px] font-bold text-emerald-700">✓ Tuyo para siempre</span>
+            </div>
+          </div>
+        </div>
+
+        <ul id="paywall-benefits-list" class="space-y-2.5 text-xs sm:text-sm text-burgundy-900/85 bg-cream p-4 rounded-2xl border border-blush-200/80"></ul>
+
+        <form onsubmit="processProUpgrade(event)" class="space-y-3">
+          <div>
+            <label id="paywall-email-label" class="block text-[11px] font-bold uppercase tracking-wider text-burgundy-900/65 mb-1">Tu correo electrónico para activar tu acceso vitalicio</label>
+            <input type="email" id="pro-checkout-email" placeholder="tu.nombre@email.com" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush-200 focus:border-burgundy-800 focus:outline-none text-sm">
+          </div>
+          <button type="submit" id="pro-activate-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-champagne-600 hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-burgundy-800/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-crown text-champagne-300"></i>
+            <span id="paywall-submit-label">Desbloquear acceso de por vida — 14,99 €</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlist-backdrop" onclick="toggleWishlistDrawer(false)" class="fixed inset-0 z-50 hidden bg-burgundy-900/50 backdrop-blur-xs"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl border-l border-blush-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-white border-b border-blush-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-heart text-burgundy-800"></i>
+        <h2 id="wishlist-drawer-title" class="font-serif text-xl font-bold text-burgundy-900">Mis Dupes Guardados</h2>
+      </div>
+      <button onclick="toggleWishlistDrawer(false)" class="w-8 h-8 rounded-full bg-cream hover:bg-blush-100 text-burgundy-900 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-champagne-600 text-white p-5 mx-5 mt-5 rounded-2xl shadow-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="wishlist-saved-kicker" class="text-[11px] uppercase tracking-wider text-champagne-300 font-bold">Total Ahorrado con tus Dupes</span>
+          <div id="total-saved-amount" class="font-serif text-3xl sm:text-4xl font-bold mt-0.5">0 €</div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl text-champagne-300">
+          <i class="fa-solid fa-piggy-bank"></i>
+        </div>
+      </div>
+      <p id="wishlist-saved-desc" class="text-xs text-blush-100 mt-2">Euros (€) que ahorras eligiendo estas alternativas frente al producto original.</p>
+    </div>
+
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-burgundy-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-champagne-500/40">
+    <i id="toast-icon" class="fa-solid fa-sparkles text-champagne-300"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        proBtn: 'PRO Vitalicio · 14,99 €',
+        myDupes: 'Mis Dupes',
+        freeTrial: (rem, max) => `🎁 Prueba gratuita (${rem}/${max} restante)`,
+        proActive: '✨ PRO Vitalicio · Acceso de por vida activo',
+        heroBadge: 'Buscador conectado en vivo • Análisis de precios en EUR (€), INCI y reseñas',
+        heroTitle1: 'No pagues por la etiqueta,',
+        heroTitle2: 'encuentra la fórmula exacta.',
+        heroSubtitle: 'Escribe cualquier producto viral o de lujo (por ejemplo, <em>La Prairie Skin Caviar Luxe Cream</em>). Consultamos datos web en tiempo real, ingredientes INCI, pruebas de uso y reseñas para devolverte <strong class="text-burgundy-900">4 alternativas económicas en EUR (€)</strong>.',
+        cats: { Todo: '✨ Todo', Skincare: '🧴 Skincare', Maquillaje: '💄 Maquillaje', Cabello: '💇‍♀️ Cabello', Perfumes: '🌸 Perfumes' },
+        searchPlaceholder: 'Ej. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap...',
+        searchBtn: 'Buscar 4 Dupes',
+        trendingHeading: '🔥 Productos de lujo y virales para probar:',
+        loadingTitle: 'Buscando en la web y analizando fórmula...',
+        step1: '1. Consultando precios reales en EUR (€) y fichas web...',
+        step2: '2. Cruzando ingredientes INCI y activos clave...',
+        step3: '3. Evaluando reseñas y pruebas de duración...',
+        step4: '4. Ordenando las 4 mejores alternativas en EUR (€)...',
+        foundBanner: '<strong>4 opciones encontradas</strong> con análisis INCI, pruebas de uso y reseñas',
+        origBadge: 'Producto Original Analizado',
+        origInciHeading: '🧬 Ingredientes clave (INCI) / Activos principales:',
+        origPriceRef: 'Referencia de Precio (EUR)',
+        origReviewsHeading: 'Síntesis de Reseñas y Pruebas',
+        dupesKicker: 'Selección Verificada',
+        dupesHeading: 'Las 4 Mejores Alternativas Económicas',
+        dupesSubheading: 'Comparativa en EUR (€) por ingredientes INCI, pruebas de uso y reseñas.',
+        footerTagline: 'Alternativas inteligentes en EUR (€) basadas en ingredientes INCI, pruebas reales y reseñas.',
+        footerPro: 'Acceso Vitalicio PRO (14,99 € pago único)',
+        altPriceLabel: 'Precio Alternativa',
+        saveLabel: (amt, pct) => `Ahorras ${amt} € (-${pct}%)`,
+        inciMatchLabel: (pct) => `${pct}% Coincidencia INCI`,
+        reviewsLabel: '⭐ Reseñas y pruebas:',
+        prosLabel: '✅ Ventajas:',
+        diffLabel: '⚖️ Diferencias:',
+        lockBtn: '🔒 Ver fórmula INCI completa y pruebas (PRO Vitalicio · 14,99 €)',
+        compareBtn: 'Comparar cara a cara',
+        saveBtn: '+ Guardar',
+        savedBtn: '✓ Guardado',
+        paywallBadge: 'Pago Único · Acceso de por Vida',
+        paywallHeadline: 'Acceso Vitalicio PRO — 14,99 €',
+        paywallSub: 'Pago único · Acceso de por vida, sin suscripciones ni cargos ocultos. Desbloquea búsquedas ilimitadas y análisis INCI completos en EUR (€).',
+        paywallExhaustedHeadline: 'Has utilizado tu búsqueda gratuita (1/1) ✨',
+        paywallTag: '✨ Sin Suscripciones · Pago Único',
+        paywallCardTitle: 'Pago único · Acceso de por vida',
+        paywallCardSub: 'Sin suscripciones ni cargos ocultos.',
+        paywallForever: '✓ Tuyo para siempre',
+        paywallBenefits: [
+          '<strong>Búsquedas ilimitadas de por vida</strong> conectadas al motor web en vivo.',
+          '<strong>Fórmula INCI detallada y pruebas de uso</strong> desbloqueadas en todas las opciones.',
+          '<strong>Un solo pago de 14,99 € hoy</strong>: sin cuotas mensuales ni renovaciones.'
+        ],
+        paywallEmailLabel: 'Tu correo electrónico para activar tu acceso vitalicio',
+        paywallSubmit: 'Desbloquear acceso de por vida — 14,99 €',
+        wishlistTitle: 'Mis Dupes Guardados',
+        wishlistKicker: 'Total Ahorrado con tus Dupes',
+        wishlistDesc: 'Euros (€) que ahorras eligiendo estas alternativas frente al producto original.',
+        wishlistEmptyTitle: 'Aún no tienes dupes guardados',
+        wishlistEmptySub: 'Guarda tus alternativas favoritas para sumar tu ahorro total en euros (€).'
+      },
+      en: {
+        proBtn: 'Lifetime PRO · €14.99',
+        myDupes: 'My Dupes',
+        freeTrial: (rem, max) => `🎁 Free trial (${rem}/${max} left)`,
+        proActive: '✨ Lifetime PRO · Unlimited access active',
+        heroBadge: 'Live web search • EUR (€) prices, INCI ingredients & review analysis',
+        heroTitle1: "Don't pay for the label,",
+        heroTitle2: 'find the exact formula.',
+        heroSubtitle: 'Type any luxury or viral product (e.g. <em>La Prairie Skin Caviar Luxe Cream</em>). We analyze live web prices, INCI ingredients, wear tests & reviews to bring you <strong class="text-burgundy-900">4 affordable alternatives in EUR (€)</strong>.',
+        cats: { Todo: '✨ All', Skincare: '🧴 Skincare', Maquillaje: '💄 Makeup', Cabello: '💇‍♀️ Hair', Perfumes: '🌸 Perfumes' },
+        searchPlaceholder: 'e.g. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap...',
+        searchBtn: 'Find 4 Dupes',
+        trendingHeading: '🔥 Luxury & viral products to try:',
+        loadingTitle: 'Searching the web & analyzing formula...',
+        step1: '1. Checking real EUR (€) prices and product sheets...',
+        step2: '2. Cross-checking INCI ingredients and key actives...',
+        step3: '3. Evaluating wear tests and customer reviews...',
+        step4: '4. Ranking the 4 best alternatives in EUR (€)...',
+        foundBanner: '<strong>4 options found</strong> with INCI, wear-test & review analysis',
+        origBadge: 'Analyzed Original Product',
+        origInciHeading: '🧬 Key Ingredients (INCI) / Core Actives:',
+        origPriceRef: 'Price Reference (EUR)',
+        origReviewsHeading: 'Reviews & Testing Summary',
+        dupesKicker: 'Verified Selection',
+        dupesHeading: 'Top 4 Affordable Alternatives',
+        dupesSubheading: 'Comparison in EUR (€) by INCI ingredients, wear tests & reviews.',
+        footerTagline: 'Smart alternatives in EUR (€) powered by INCI ingredients, real testing & reviews.',
+        footerPro: 'Lifetime PRO Access (€14.99 one-time)',
+        altPriceLabel: 'Alternative Price',
+        saveLabel: (amt, pct) => `You save €${amt} (-${pct}%)`,
+        inciMatchLabel: (pct) => `${pct}% INCI Match`,
+        reviewsLabel: '⭐ Reviews & tests:',
+        prosLabel: '✅ Pros:',
+        diffLabel: '⚖️ Differences:',
+        lockBtn: '🔒 Unlock full INCI & wear tests (Lifetime PRO · €14.99)',
+        compareBtn: 'Compare side-by-side',
+        saveBtn: '+ Save',
+        savedBtn: '✓ Saved',
+        paywallBadge: 'One-Time Payment · Lifetime Access',
+        paywallHeadline: 'Lifetime PRO Access — €14.99',
+        paywallSub: 'One-time payment · Lifetime access, no subscriptions or hidden fees. Unlock unlimited searches and full INCI breakdowns in EUR (€).',
+        paywallExhaustedHeadline: 'You used your free search (1/1) ✨',
+        paywallTag: '✨ No Subscriptions · One-Time',
+        paywallCardTitle: 'One-time payment · Lifetime access',
+        paywallCardSub: 'No subscriptions or hidden fees.',
+        paywallForever: '✓ Yours forever',
+        paywallBenefits: [
+          '<strong>Unlimited lifetime searches</strong> connected to the live web engine.',
+          '<strong>Detailed INCI formulas & wear tests</strong> unlocked on every alternative.',
+          '<strong>Single €14.99 payment today</strong>: no monthly bills or renewals.'
+        ],
+        paywallEmailLabel: 'Your email address to activate lifetime access',
+        paywallSubmit: 'Unlock lifetime access — €14.99',
+        wishlistTitle: 'My Saved Dupes',
+        wishlistKicker: 'Total Saved with Your Dupes',
+        wishlistDesc: 'Euros (€) saved by choosing these alternatives over the original product.',
+        wishlistEmptyTitle: 'No saved dupes yet',
+        wishlistEmptySub: 'Save your favorite alternatives to track your total savings in EUR (€).'
+      },
+      it: {
+        proBtn: 'PRO a Vita · 14,99 €',
+        myDupes: 'I Miei Dupe',
+        freeTrial: (rem, max) => `🎁 Prova gratuita (${rem}/${max} rimasta)`,
+        proActive: '✨ PRO a Vita · Accesso illimitato attivo',
+        heroBadge: 'Ricerca web live • Analisi prezzi in EUR (€), INCI e recensioni',
+        heroTitle1: 'Non pagare il marchio,',
+        heroTitle2: 'trova la formula esatta.',
+        heroSubtitle: 'Scrivi qualsiasi prodotto di lusso o virale (es. <em>La Prairie Skin Caviar Luxe Cream</em>). Analizziamo prezzi web, ingredienti INCI, test e recensioni per offrirti <strong class="text-burgundy-900">4 alternative economiche in EUR (€)</strong>.',
+        cats: { Todo: '✨ Tutto', Skincare: '🧴 Skincare', Maquillaje: '💄 Make-up', Cabello: '💇‍♀️ Capelli', Perfumes: '🌸 Profumi' },
+        searchPlaceholder: 'Es. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap...',
+        searchBtn: 'Cerca 4 Dupe',
+        trendingHeading: '🔥 Prodotti di lusso e virali da provare:',
+        loadingTitle: 'Ricerca sul web e analisi della formula...',
+        step1: '1. Controllo prezzi reali in EUR (€) e schede web...',
+        step2: '2. Confronto ingredienti INCI e attivi principali...',
+        step3: '3. Valutazione recensioni e test di durata...',
+        step4: '4. Classifica delle 4 migliori alternative in EUR (€)...',
+        foundBanner: '<strong>4 opzioni trovate</strong> con analisi INCI, test e recensioni',
+        origBadge: 'Prodotto Originale Analizzato',
+        origInciHeading: '🧬 Ingredienti chiave (INCI) / Attivi principali:',
+        origPriceRef: 'Riferimento Prezzo (EUR)',
+        origReviewsHeading: 'Sintesi Recensioni e Test',
+        dupesKicker: 'Selezione Verificata',
+        dupesHeading: 'Le 4 Migliori Alternative Economiche',
+        dupesSubheading: 'Confronto in EUR (€) per ingredienti INCI, test e recensioni.',
+        footerTagline: 'Alternative intelligenti in EUR (€) basate su INCI, test reali e recensioni.',
+        footerPro: 'Accesso PRO a Vita (14,99 € pagamento unico)',
+        altPriceLabel: 'Prezzo Alternativa',
+        saveLabel: (amt, pct) => `Risparmi ${amt} € (-${pct}%)`,
+        inciMatchLabel: (pct) => `${pct}% Affinità INCI`,
+        reviewsLabel: '⭐ Recensioni e test:',
+        prosLabel: '✅ Vantaggi:',
+        diffLabel: '⚖️ Differenze:',
+        lockBtn: '🔒 Sblocca formula INCI e test (PRO a Vita · 14,99 €)',
+        compareBtn: 'Confronta testa a testa',
+        saveBtn: '+ Salva',
+        savedBtn: '✓ Salvato',
+        paywallBadge: 'Pagamento Unico · Accesso a Vita',
+        paywallHeadline: 'Accesso PRO a Vita — 14,99 €',
+        paywallSub: 'Pagamento unico · Accesso a vita, senza abbonamenti né costi nascosti. Sblocca ricerche illimitate e analisi INCI complete in EUR (€).',
+        paywallExhaustedHeadline: 'Hai usato la tua ricerca gratuita (1/1) ✨',
+        paywallTag: '✨ Nessun Abbonamento · Pagamento Unico',
+        paywallCardTitle: 'Pagamento unico · Accesso a vita',
+        paywallCardSub: 'Senza abbonamenti né costi nascosti.',
+        paywallForever: '✓ Tuo per sempre',
+        paywallBenefits: [
+          '<strong>Ricerche illimitate a vita</strong> collegate al motore web live.',
+          '<strong>Formule INCI dettagliate e test</strong> sbloccati su tutte le alternative.',
+          '<strong>Un solo pagamento di 14,99 € oggi</strong>: nessun rinnovo mensile.'
+        ],
+        paywallEmailLabel: 'La tua email per attivare l’accesso a vita',
+        paywallSubmit: 'Sblocca accesso a vita — 14,99 €',
+        wishlistTitle: 'I Miei Dupe Salvati',
+        wishlistKicker: 'Totale Risparmiato con i tuoi Dupe',
+        wishlistDesc: 'Euro (€) risparmiati scegliendo queste alternative rispetto all’originale.',
+        wishlistEmptyTitle: 'Nessun dupe salvato',
+        wishlistEmptySub: 'Salva le tue alternative preferite per calcolare il risparmio totale in EUR (€).'
+      },
+      fr: {
+        proBtn: 'PRO à Vie · 14,99 €',
+        myDupes: 'Mes Dupes',
+        freeTrial: (rem, max) => `🎁 Essai gratuit (${rem}/${max} restant)`,
+        proActive: '✨ PRO à Vie · Accès illimité actif',
+        heroBadge: 'Recherche web en direct • Prix en EUR (€), INCI et avis vérifiés',
+        heroTitle1: 'Ne payez pas pour la marque,',
+        heroTitle2: 'trouvez la formule exacte.',
+        heroSubtitle: 'Entrez un produit de luxe ou viral (ex. <em>La Prairie Skin Caviar Luxe Cream</em>). Nous analysons les prix web, ingrédients INCI, tests et avis pour vous proposer <strong class="text-burgundy-900">4 alternatives économiques en EUR (€)</strong>.',
+        cats: { Todo: '✨ Tout', Skincare: '🧴 Soins', Maquillaje: '💄 Maquillage', Cabello: '💇‍♀️ Cheveux', Perfumes: '🌸 Parfums' },
+        searchPlaceholder: 'Ex. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap...',
+        searchBtn: 'Trouver 4 Dupes',
+        trendingHeading: '🔥 Produits de luxe et viraux à tester :',
+        loadingTitle: 'Recherche web et analyse de la formule...',
+        step1: '1. Consultation des prix réels en EUR (€) sur le web...',
+        step2: '2. Comparaison des ingrédients INCI et actifs clés...',
+        step3: '3. Évaluation des tests de tenue et des avis...',
+        step4: '4. Classement des 4 meilleures alternatives en EUR (€)...',
+        foundBanner: '<strong>4 options trouvées</strong> avec analyse INCI, tests et avis',
+        origBadge: 'Produit Original Analysé',
+        origInciHeading: '🧬 Ingrédients clés (INCI) / Actifs principaux :',
+        origPriceRef: 'Prix de Référence (EUR)',
+        origReviewsHeading: 'Synthèse des Avis et Tests',
+        dupesKicker: 'Sélection Vérifiée',
+        dupesHeading: 'Les 4 Meilleures Alternatives Économiques',
+        dupesSubheading: 'Comparatif en EUR (€) par ingrédients INCI, tests et avis.',
+        footerTagline: 'Alternatives intelligentes en EUR (€) basées sur les ingrédients INCI, tests et avis.',
+        footerPro: 'Accès PRO à Vie (14,99 € paiement unique)',
+        altPriceLabel: 'Prix Alternative',
+        saveLabel: (amt, pct) => `Économisez ${amt} € (-${pct}%)`,
+        inciMatchLabel: (pct) => `${pct}% Affinité INCI`,
+        reviewsLabel: '⭐ Avis et tests :',
+        prosLabel: '✅ Avantages :',
+        diffLabel: '⚖️ Différences :',
+        lockBtn: '🔒 Voir la formule INCI complète et les tests (PRO à Vie · 14,99 €)',
+        compareBtn: 'Comparer face à face',
+        saveBtn: '+ Enregistrer',
+        savedBtn: '✓ Enregistré',
+        paywallBadge: 'Paiement Unique · Accès à Vie',
+        paywallHeadline: 'Accès PRO à Vie — 14,99 €',
+        paywallSub: 'Paiement unique · Accès à vie, sans abonnement ni frais cachés. Débloquez les recherches illimitées et les analyses INCI complètes en EUR (€).',
+        paywallExhaustedHeadline: 'Vous avez utilisé votre recherche gratuite (1/1) ✨',
+        paywallTag: '✨ Sans Abonnement · Paiement Unique',
+        paywallCardTitle: 'Paiement unique · Accès à vie',
+        paywallCardSub: 'Sans abonnement ni frais cachés.',
+        paywallForever: '✓ À vous pour toujours',
+        paywallBenefits: [
+          '<strong>Recherches illimitées à vie</strong> connectées au moteur web en direct.',
+          '<strong>Formules INCI détaillées et tests</strong> débloqués sur chaque option.',
+          '<strong>Un seul paiement de 14,99 € aujourd’hui</strong> : aucun renouvellement.'
+        ],
+        paywallEmailLabel: 'Votre e-mail pour activer votre accès à vie',
+        paywallSubmit: 'Débloquer l’accès à vie — 14,99 €',
+        wishlistTitle: 'Mes Dupes Enregistrés',
+        wishlistKicker: 'Total Économisé avec vos Dupes',
+        wishlistDesc: 'Euros (€) économisés en choisissant ces alternatives face à l’original.',
+        wishlistEmptyTitle: 'Aucun dupe enregistré',
+        wishlistEmptySub: 'Enregistrez vos alternatives préférées pour suivre vos économies en EUR (€).'
+      },
+      de: {
+        proBtn: 'PRO Lifetime · 14,99 €',
+        myDupes: 'Meine Dupes',
+        freeTrial: (rem, max) => `🎁 Gratis-Test (${rem}/${max} übrig)`,
+        proActive: '✨ PRO Lifetime · Unbegrenzter Zugang aktiv',
+        heroBadge: 'Live-Websuche • EUR (€)-Preise, INCI-Inhaltsstoffe & Bewertungen',
+        heroTitle1: 'Zahle nicht für das Etikett,',
+        heroTitle2: 'finde die exakte Formel.',
+        heroSubtitle: 'Gib ein Luxus- oder Trendprodukt ein (z. B. <em>La Prairie Skin Caviar Luxe Cream</em>). Wir prüfen Live-Preise, INCI-Wirkstoffe, Tests & Bewertungen für <strong class="text-burgundy-900">4 günstige Alternativen in EUR (€)</strong>.',
+        cats: { Todo: '✨ Alle', Skincare: '🧴 Hautpflege', Maquillaje: '💄 Make-up', Cabello: '💇‍♀️ Haare', Perfumes: '🌸 Parfüm' },
+        searchPlaceholder: 'Z. B. La Prairie Skin Caviar Luxe Cream, Dyson Airwrap...',
+        searchBtn: '4 Dupes finden',
+        trendingHeading: '🔥 Luxus- & Trendprodukte zum Testen:',
+        loadingTitle: 'Websuche & Formel-Analyse läuft...',
+        step1: '1. Echte EUR (€)-Preise und Produktdaten abrufen...',
+        step2: '2. INCI-Inhaltsstoffe und Wirkstoffe abgleichen...',
+        step3: '3. Tragetests und Kundenbewertungen auswerten...',
+        step4: '4. Die 4 besten Alternativen in EUR (€) sortieren...',
+        foundBanner: '<strong>4 Optionen gefunden</strong> mit INCI-, Test- & Bewertungsanalyse',
+        origBadge: 'Analysiertes Originalprodukt',
+        origInciHeading: '🧬 Hauptinhaltsstoffe (INCI) / Wirkstoffe:',
+        origPriceRef: 'Preisreferenz (EUR)',
+        origReviewsHeading: 'Bewertungs- & Testfazit',
+        dupesKicker: 'Geprüfte Auswahl',
+        dupesHeading: 'Die 4 besten günstigen Alternativen',
+        dupesSubheading: 'Vergleich in EUR (€) nach INCI-Inhaltsstoffen, Tests & Bewertungen.',
+        footerTagline: 'Smarte Alternativen in EUR (€) auf Basis von INCI, Tests & Bewertungen.',
+        footerPro: 'PRO Lifetime-Zugang (14,99 € einmalig)',
+        altPriceLabel: 'Preis Alternative',
+        saveLabel: (amt, pct) => `Du sparst ${amt} € (-${pct}%)`,
+        inciMatchLabel: (pct) => `${pct}% INCI-Übereinstimmung`,
+        reviewsLabel: '⭐ Bewertungen & Tests:',
+        prosLabel: '✅ Vorteile:',
+        diffLabel: '⚖️ Unterschiede:',
+        lockBtn: '🔒 Vollständige INCI-Formel & Tests freischalten (PRO · 14,99 €)',
+        compareBtn: 'Direkt vergleichen',
+        saveBtn: '+ Speichern',
+        savedBtn: '✓ Gespeichert',
+        paywallBadge: 'Einmalzahlung · Lebenslanger Zugang',
+        paywallHeadline: 'PRO Lifetime-Zugang — 14,99 €',
+        paywallSub: 'Einmalzahlung · Lebenslanger Zugang, keine Abos oder versteckten Kosten. Schalte unbegrenzte Suchen und vollständige INCI-Analysen in EUR (€) frei.',
+        paywallExhaustedHeadline: 'Deine kostenlose Suche (1/1) ist aufgebraucht ✨',
+        paywallTag: '✨ Kein Abo · Einmalzahlung',
+        paywallCardTitle: 'Einmalzahlung · Lebenslanger Zugang',
+        paywallCardSub: 'Keine Abos oder versteckten Kosten.',
+        paywallForever: '✓ Für immer deins',
+        paywallBenefits: [
+          '<strong>Unbegrenzte Suchen auf Lebenszeit</strong> über die Live-Websuche.',
+          '<strong>Detaillierte INCI-Formeln & Tests</strong> für alle Alternativen freigeschaltet.',
+          '<strong>Nur 14,99 € einmalig heute</strong>: keine monatlichen Gebühren.'
+        ],
+        paywallEmailLabel: 'Deine E-Mail-Adresse zur Aktivierung',
+        paywallSubmit: 'Lebenslangen Zugang freischalten — 14,99 €',
+        wishlistTitle: 'Meine gespeicherten Dupes',
+        wishlistKicker: 'Gesamtersparnis mit deinen Dupes',
+        wishlistDesc: 'Gesparte Euro (€) durch diese Alternativen gegenüber dem Original.',
+        wishlistEmptyTitle: 'Noch keine Dupes gespeichert',
+        wishlistEmptySub: 'Speichere deine Favoriten, um deine Gesamtersparnis in EUR (€) zu sehen.'
+      }
+    };
+
+    const MAX_FREE_SEARCHES = 1;
+    let currentLang = localStorage.getItem('dupeVale_lang') || 'es';
+    if (!I18N[currentLang]) currentLang = 'es';
+
+    let freeSearchesUsed = parseInt(localStorage.getItem('dupeMatch_searchesUsed') || '0', 10);
+    let isProMember = localStorage.getItem('dupe_match_pro_lifetime') === 'true';
+
+    let currentCategory = 'Todo';
+    let currentSearchResult = null;
+    let lastSearchMode = '🌐 Live Web Search';
+    let lastErrorNotice = '';
+    let savedDupes = JSON.parse(localStorage.getItem('dupeMatch_saved') || '[]');
+
+    const TRENDING_PRODUCTS = [
+      { label: '✨ La Prairie Skin Caviar Luxe Cream', query: 'La Prairie Skin Caviar Luxe Cream', cat: 'Skincare' },
+      { label: '💫 Charlotte Tilbury Hollywood Flawless Filter', query: 'Charlotte Tilbury Hollywood Flawless Filter', cat: 'Maquillaje' },
+      { label: '💨 Dyson Airwrap', query: 'Dyson Airwrap', cat: 'Cabello' },
+      { label: '💎 Maison Francis Kurkdjian Baccarat Rouge 540', query: 'Baccarat Rouge 540', cat: 'Perfumes' },
+      { label: '🥉 Drunk Elephant D-Bronzi Drops', query: 'Drunk Elephant D-Bronzi Drops', cat: 'Skincare' },
+      { label: '💋 Dior Lip Glow Oil', query: 'Dior Lip Glow Oil', cat: 'Maquillaje' }
+    ];
+
+    function t() {
+      return I18N[currentLang] || I18N.es;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const langSel = document.getElementById('lang-selector');
+      if (langSel) langSel.value = currentLang;
+      applyTranslations();
+      renderTrendingChips();
+      updateWishlistUI();
+
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', () => {
+        clearBtn.classList.toggle('hidden', searchInput.value.trim() === '');
+      });
+    });
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('dupeVale_lang', lang);
+      document.documentElement.lang = lang;
+      applyTranslations();
+      updateWishlistUI();
+      if (currentSearchResult) {
+        renderResults(currentSearchResult, lastSearchMode, lastErrorNotice);
+      }
+    }
+
+    function applyTranslations() {
+      const dict = t();
+      document.getElementById('header-pro-label').textContent = dict.proBtn;
+      document.getElementById('header-wishlist-label').textContent = dict.myDupes;
+      document.getElementById('hero-badge-text').textContent = dict.heroBadge;
+      document.getElementById('hero-title-1').textContent = dict.heroTitle1;
+      document.getElementById('hero-title-2').textContent = dict.heroTitle2;
+      document.getElementById('hero-subtitle').innerHTML = dict.heroSubtitle;
+
+      Object.entries(dict.cats).forEach(([key, label]) => {
+        const btn = document.getElementById(`cat-${key}`);
+        if (btn) btn.textContent = label;
+      });
+
+      document.getElementById('search-input').placeholder = dict.searchPlaceholder;
+      document.getElementById('search-btn-label').textContent = dict.searchBtn;
+      document.getElementById('trending-heading').textContent = dict.trendingHeading;
+
+      document.getElementById('loading-title').textContent = dict.loadingTitle;
+      document.getElementById('step-1-text').textContent = dict.step1;
+      document.getElementById('step-2-text').textContent = dict.step2;
+      document.getElementById('step-3-text').textContent = dict.step3;
+      document.getElementById('step-4-text').textContent = dict.step4;
+
+      document.getElementById('results-found-banner').innerHTML = dict.foundBanner;
+      document.getElementById('orig-badge-label').textContent = dict.origBadge;
+      document.getElementById('orig-inci-heading').textContent = dict.origInciHeading;
+      document.getElementById('orig-price-ref-label').textContent = dict.origPriceRef;
+      document.getElementById('orig-reviews-heading').innerHTML = `<i class="fa-solid fa-comments mr-1"></i>${dict.origReviewsHeading}`;
+
+      document.getElementById('dupes-kicker').textContent = dict.dupesKicker;
+      document.getElementById('dupes-heading').textContent = dict.dupesHeading;
+      document.getElementById('dupes-subheading').textContent = dict.dupesSubheading;
+
+      document.getElementById('footer-tagline').textContent = dict.footerTagline;
+      document.getElementById('footer-pro-link').textContent = dict.footerPro;
+
+      document.getElementById('paywall-badge-text').textContent = dict.paywallBadge;
+      document.getElementById('paywall-headline').textContent = dict.paywallHeadline;
+      document.getElementById('paywall-subheadline').textContent = dict.paywallSub;
+      document.getElementById('paywall-card-tag').textContent = dict.paywallTag;
+      document.getElementById('paywall-card-kicker').textContent = dict.paywallHeadline;
+      document.getElementById('paywall-card-title').textContent = dict.paywallCardTitle;
+      document.getElementById('paywall-card-sub').textContent = dict.paywallCardSub;
+      document.getElementById('paywall-card-forever').textContent = dict.paywallForever;
+      document.getElementById('paywall-benefits-list').innerHTML = dict.paywallBenefits.map(item => `
+        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-burgundy-800"></i><span>${item}</span></li>
+      `).join('');
+      document.getElementById('paywall-email-label').textContent = dict.paywallEmailLabel;
+      document.getElementById('paywall-submit-label').textContent = dict.paywallSubmit;
+
+      document.getElementById('wishlist-drawer-title').textContent = dict.wishlistTitle;
+      document.getElementById('wishlist-saved-kicker').textContent = dict.wishlistKicker;
+      document.getElementById('wishlist-saved-desc').textContent = dict.wishlistDesc;
+
+      syncSaaSPlanUI();
+    }
+
+    function syncSaaSPlanUI() {
+      const dict = t();
+      const desktopBadge = document.getElementById('plan-status-badge');
+      const mobileBar = document.getElementById('mobile-credits-bar');
+      const headerProBtn = document.getElementById('header-pro-btn');
+      const resultsHint = document.getElementById('results-plan-hint');
+
+      if (isProMember) {
+        desktopBadge.className = 'hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-champagne-100 to-blush-100 border border-champagne-500/70 text-xs font-extrabold text-burgundy-900 shadow-2xs';
+        desktopBadge.innerHTML = `<span>${dict.proActive}</span>`;
+        mobileBar.className = 'md:hidden bg-champagne-100 border-t border-champagne-300/80 px-4 py-1.5 text-center text-[11px] font-extrabold text-burgundy-900';
+        mobileBar.innerHTML = `<span>${dict.proActive}</span>`;
+        headerProBtn.classList.add('hidden');
+        if (resultsHint) resultsHint.innerHTML = `<span>${dict.proActive}</span>`;
+      } else {
+        const remaining = Math.max(0, MAX_FREE_SEARCHES - freeSearchesUsed);
+        desktopBadge.className = 'hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-bold text-burgundy-800';
+        desktopBadge.innerHTML = `<span>${dict.freeTrial(remaining, MAX_FREE_SEARCHES)}</span>`;
+        mobileBar.className = 'md:hidden bg-blush-100/90 border-t border-blush-200/80 px-4 py-1.5 text-center text-[11px] font-bold text-burgundy-800';
+        mobileBar.innerHTML = `${dict.freeTrial(remaining, MAX_FREE_SEARCHES)} • <button onclick="openProModal('mobile_bar')" class="underline text-burgundy-900 font-extrabold">${dict.proBtn}</button>`;
+        headerProBtn.classList.remove('hidden');
+        if (resultsHint) resultsHint.innerHTML = `${dict.freeTrial(remaining, MAX_FREE_SEARCHES)} · <button onclick="openProModal('results_hint')" class="underline font-bold">${dict.proBtn}</button>`;
+      }
+    }
+
+    function renderTrendingChips() {
+      document.getElementById('trending-chips').innerHTML = TRENDING_PRODUCTS.map(item => `
+        <button type="button" onclick="triggerQuickSearch('${item.query.replace(/'/g, "\\'")}', '${item.cat}')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-blush-100 border border-blush-200/90 text-xs font-semibold text-burgundy-900 shadow-2xs transition-all cursor-pointer">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const isMatch = btn.getAttribute('data-cat') === category;
+        btn.className = isMatch
+          ? 'cat-pill active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer bg-burgundy-800 text-white shadow-sm'
+          : 'cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white hover:bg-blush-100 text-burgundy-900 border border-blush-200';
+      });
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      input.focus();
+    }
+
+    function resetToHome(e) {
+      if (e) e.preventDefault();
+      document.getElementById('results-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.add('hidden');
+      clearSearchInput();
+    }
+
+    function triggerQuickSearch(query, cat) {
+      if (cat) selectCategory(cat);
+      const input = document.getElementById('search-input');
+      input.value = query;
+      document.getElementById('clear-search-btn').classList.remove('hidden');
+      executeDupeSearch(query);
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const query = document.getElementById('search-input').value.trim();
+      if (!query) return;
+      if (/^https?:\/\//i.test(query) || /\.netlify\.app/i.test(query)) {
+        showToast('Escribe el nombre de un producto (ej. Dyson Airwrap), no una URL', 'fa-circle-info');
+        return;
+      }
+      executeDupeSearch(query);
+    }
+
+    async function executeDupeSearch(query) {
+      if (!isProMember && freeSearchesUsed >= MAX_FREE_SEARCHES) {
+        openProModal('quota_exhausted');
+        return;
+      }
+
+      if (!isProMember) {
+        freeSearchesUsed += 1;
+        localStorage.setItem('dupeMatch_searchesUsed', String(freeSearchesUsed));
+        syncSaaSPlanUI();
+      }
+
+      document.getElementById('results-section').classList.add('hidden');
+      const loadingSection = document.getElementById('loading-section');
+      loadingSection.classList.remove('hidden');
+      document.getElementById('loading-target-name').textContent = `"${query}" (${currentLang.toUpperCase()})`;
+      loadingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const stepAnimationPromise = runFourStepScannerAnimation();
+
+      try {
+        const backendData = await callBackendSearchApi(query, currentCategory, isProMember, currentLang);
+        await stepAnimationPromise;
+        currentSearchResult = backendData.data;
+        lastSearchMode = backendData.modeLabel;
+        lastErrorNotice = '';
+        renderResults(currentSearchResult, lastSearchMode, '');
+      } catch (err) {
+        await stepAnimationPromise;
+        const reason = err && err.message ? err.message : 'Error de red o de configuración en Netlify';
+        const fallback = buildPreviewSearchFallback(query, currentCategory);
+        currentSearchResult = fallback;
+        lastSearchMode = '⚠️ Fallback';
+        lastErrorNotice = `Error (${reason}). Verifica GEMINI_API_KEY en Netlify.`;
+        renderResults(currentSearchResult, lastSearchMode, lastErrorNotice);
+      }
+    }
+
+    async function callBackendSearchApi(query, category, proActive, lang) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 22000);
+
+      try {
+        let response = await fetch('/.netlify/functions/search-dupes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, category, lang, isPro: proActive }),
+          signal: controller.signal
+        });
+
+        if (response.status === 404) {
+          response = await fetch('/api/search-dupes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query, category, lang, isPro: proActive }),
+            signal: controller.signal
+          });
+        }
+
+        clearTimeout(timeoutId);
+
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const detail = payload?.details || payload?.error || `HTTP ${response.status}`;
+          throw new Error(detail);
+        }
+
+        const raw = payload?.data || payload;
+        const hasRootOriginal = Boolean(raw && (raw.original || raw.name || raw.originalPriceEUR !== undefined));
+        if (!raw || !hasRootOriginal || !Array.isArray(raw.dupes) || raw.dupes.length === 0) {
+          throw new Error('Respuesta incompleta del servidor');
+        }
+
+        const normalized = normalizeBackendResult(raw, query, category, lang);
+        return {
+          data: normalized,
+          modeLabel: '🌐 Live Web Search'
+        };
+      } catch (error) {
+        clearTimeout(timeoutId);
+        if (error && error.name === 'AbortError') {
+          throw new Error('Timeout (22s)');
+        }
+        throw error;
+      }
+    }
+
+    function normalizeBackendResult(raw, query, category, lang) {
+      const pickText = (val, fallbackText) => {
+        if (!val) return fallbackText;
+        if (typeof val === 'string') return val;
+        if (typeof val === 'object') {
+          return val[lang] || val.es || val.en || Object.values(val).find(v => typeof v === 'string' && v.trim()) || fallbackText;
+        }
+        return fallbackText;
+      };
+
+      const origSource = raw.original && typeof raw.original === 'object' ? raw.original : raw;
+      const parsedOrigPrice = Number(
+        origSource.originalPriceEUR ??
+        origSource.priceEur ??
+        origSource.priceEUR ??
+        origSource.price
+      );
+      const origPrice = Number.isFinite(parsedOrigPrice) && parsedOrigPrice > 0 ? Math.round(parsedOrigPrice) : 89;
+
+      const rawCat = pickText(origSource.category, category !== 'Todo' ? category : 'Skincare');
+      const rawSummary = pickText(origSource.summary || raw.balancedReason, `${origSource.name || query}`);
+      const rawReview = pickText(
+        origSource.reviewSummary || origSource.reviewInsight || (Array.isArray(origSource.dupes) ? '' : origSource.reviews),
+        `${origSource.name || query}`
+      );
+
+      const original = {
+        name: origSource.name || raw.name || query,
+        brand: origSource.brand || 'Brand',
+        category: rawCat,
+        priceEur: origPrice,
+        priceNote: origSource.priceNote || 'EUR (€)',
+        viralScore: origSource.viralScore || '9.5/10',
+        summary: rawSummary,
+        keyIngredients: Array.isArray(origSource.keyIngredients) && origSource.keyIngredients.length
+          ? origSource.keyIngredients
+          : ['INCI / Actives'],
+        labMetrics: Array.isArray(origSource.labMetrics) && origSource.labMetrics.length === 3
+          ? origSource.labMetrics
+          : [
+              { label: 'EUR', value: `${origPrice} €` },
+              { label: 'Dupes', value: `${Math.min(4, raw.dupes.length)}` },
+              { label: 'Live', value: 'Web' }
+            ],
+        reviewInsight: rawReview
+      };
+
+      const dupes = raw.dupes.slice(0, 4).map((d, idx) => {
+        const parsedDupePrice = Number(d.priceEUR ?? d.priceEur ?? d.price);
+        const dupePrice = Number.isFinite(parsedDupePrice) && parsedDupePrice > 0 ? Math.round(parsedDupePrice) : 18;
+        const computedSavings = Math.max(0, origPrice - dupePrice);
+
+        const inciText = pickText(d.inciProDetail || d.inci, 'INCI match');
+        const testingText = pickText(d.labProDetail || d.testing, 'Performance verified');
+        const reviewsText = pickText(d.testAndReviewVerdict || d.reviews, 'Verified reviews');
+        const verdictText = pickText(d.verdict, '');
+
+        return {
+          badge: d.badge || `#${idx + 1}`,
+          name: d.name || `Dupe ${idx + 1}`,
+          brand: d.brand || 'Brand',
+          priceEur: dupePrice,
+          savingsEur: computedSavings,
+          matchPercent: Number(d.match ?? d.matchPercent ?? (92 - idx * 3)) || 88,
+          sharedIngredients: Array.isArray(d.sharedIngredients) && d.sharedIngredients.length
+            ? d.sharedIngredients
+            : ['INCI'],
+          inciProDetail: inciText,
+          labProDetail: testingText,
+          testAndReviewVerdict: reviewsText,
+          pros: Array.isArray(d.pros) && d.pros.length ? d.pros : [verdictText || `${computedSavings} €`],
+          differences: Array.isArray(d.differences) ? d.differences.join(' • ') : (d.differences || '—')
+        };
+      });
+
+      return { original, dupes };
+    }
+
+    function buildPreviewSearchFallback(query, category) {
+      const origPrice = 95;
+      return {
+        original: {
+          name: query,
+          brand: 'Fallback',
+          category: category !== 'Todo' ? category : 'Skincare',
+          priceEur: origPrice,
+          priceNote: 'EUR (€)',
+          viralScore: '9.4/10',
+          summary: query,
+          keyIngredients: ['INCI'],
+          labMetrics: [
+            { label: 'EUR', value: '95 €' },
+            { label: 'Dupes', value: '4' },
+            { label: 'Mode', value: 'Local' }
+          ],
+          reviewInsight: query
+        },
+        dupes: [
+          { badge: '#1', name: `Option 1 — ${query}`, brand: 'Brand A', priceEur: 24, savingsEur: 71, matchPercent: 93, sharedIngredients: ['INCI'], inciProDetail: 'INCI', labProDetail: 'Test', testAndReviewVerdict: 'Verified', pros: ['EUR (€)'], differences: '—' },
+          { badge: '#2', name: `Option 2 — ${query}`, brand: 'Brand B', priceEur: 18, savingsEur: 77, matchPercent: 89, sharedIngredients: ['INCI'], inciProDetail: 'INCI', labProDetail: 'Test', testAndReviewVerdict: 'Verified', pros: ['EUR (€)'], differences: '—' },
+          { badge: '#3', name: `Option 3 — ${query}`, brand: 'Brand C', priceEur: 14, savingsEur: 81, matchPercent: 86, sharedIngredients: ['INCI'], inciProDetail: 'INCI', labProDetail: 'Test', testAndReviewVerdict: 'Verified', pros: ['EUR (€)'], differences: '—' },
+          { badge: '#4', name: `Option 4 — ${query}`, brand: 'Brand D', priceEur: 9, savingsEur: 86, matchPercent: 82, sharedIngredients: ['INCI'], inciProDetail: 'INCI', labProDetail: 'Test', testAndReviewVerdict: 'Verified', pros: ['EUR (€)'], differences: '—' }
+        ]
+      };
+    }
+
+    function runFourStepScannerAnimation() {
+      const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
+      steps.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        el.className = idx === 0
+          ? 'scan-step flex items-center gap-3 p-3 rounded-2xl bg-white border border-burgundy-700/40 shadow-xs transition-all'
+          : 'scan-step flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-blush-200/50 opacity-55 transition-all';
+        el.querySelector('.step-icon').innerHTML = `${idx + 1}`;
+      });
+
+      return new Promise(resolve => {
+        let current = 0;
+        const interval = setInterval(() => {
+          const prevEl = document.getElementById(steps[current]);
+          if (prevEl) {
+            prevEl.classList.remove('border-burgundy-700/40', 'shadow-xs');
+            prevEl.classList.add('border-emerald-300', 'bg-emerald-50/40');
+            prevEl.querySelector('.step-icon').innerHTML = '<i class="fa-solid fa-check text-emerald-700"></i>';
+          }
+
+          current += 1;
+          if (current < steps.length) {
+            const nextEl = document.getElementById(steps[current]);
+            if (nextEl) {
+              nextEl.className = 'scan-step flex items-center gap-3 p-3 rounded-2xl bg-white border border-burgundy-700/40 shadow-xs transition-all';
+            }
+          } else {
+            clearInterval(interval);
+            setTimeout(resolve, 250);
+          }
+        }, 280);
+      });
+    }
+
+    function renderResults(data, modeLabel, errorNotice = '') {
+      const dict = t();
+      document.getElementById('loading-section').classList.add('hidden');
+      const resultsSection = document.getElementById('results-section');
+      resultsSection.classList.remove('hidden');
+      syncSaaSPlanUI();
+
+      document.getElementById('search-mode-badge').textContent = modeLabel || lastSearchMode;
+
+      const errorBanner = document.getElementById('search-error-banner');
+      const errorMsgEl = document.getElementById('search-error-message');
+      if (errorNotice) {
+        errorMsgEl.textContent = errorNotice;
+        errorBanner.classList.remove('hidden');
+      } else {
+        errorMsgEl.textContent = '';
+        errorBanner.classList.add('hidden');
+      }
+
+      const orig = data.original;
+      document.getElementById('orig-brand').textContent = orig.brand;
+      document.getElementById('orig-category').textContent = orig.category;
+      document.getElementById('orig-rating').innerHTML = `<i class="fa-solid fa-star mr-1"></i>${orig.viralScore}`;
+      document.getElementById('orig-name').textContent = orig.name;
+      document.getElementById('orig-summary').textContent = orig.summary;
+      document.getElementById('orig-price').textContent = `${orig.priceEur} €`;
+      document.getElementById('orig-price-note').textContent = orig.priceNote;
+      document.getElementById('orig-review-insight').textContent = `"${orig.reviewInsight}"`;
+
+      document.getElementById('orig-ingredients').innerHTML = orig.keyIngredients.map(ing => `
+        <span class="px-3 py-1 rounded-full bg-blush-50 border border-blush-200 text-xs font-semibold text-burgundy-800">
+          <i class="fa-solid fa-atom text-champagne-600 mr-1"></i>${ing}
+        </span>
+      `).join('');
+
+      document.getElementById('orig-lab-metrics').innerHTML = orig.labMetrics.map(m => `
+        <div class="bg-white rounded-xl p-2 border border-blush-200/60">
+          <span class="block text-[10px] font-bold uppercase text-burgundy-900/50">${m.label}</span>
+          <span class="font-serif text-base font-bold text-burgundy-900">${m.value}</span>
+        </div>
+      `).join('');
+
+      const grid = document.getElementById('dupes-grid');
+      grid.innerHTML = data.dupes.slice(0, 4).map((dupe, index) => {
+        const savingsAmount = Math.max(0, Math.round(dupe.savingsEur || (orig.priceEur - dupe.priceEur)));
+        const savingsPercent = orig.priceEur > 0 ? Math.round((savingsAmount / orig.priceEur) * 100) : 0;
+        const dupeId = `${orig.name}__${dupe.name}`.toLowerCase();
+        const isSaved = savedDupes.some(item => item.id === dupeId);
+
+        const proDeepDiveBlock = isProMember
+          ? `
+            <div class="mt-3 p-3.5 rounded-2xl bg-champagne-100/75 border border-champagne-300 text-xs text-burgundy-900/90 space-y-1.5">
+              <div class="font-extrabold text-champagne-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-crown"></i>
+                <span>INCI & Testing (PRO):</span>
+              </div>
+              <p class="leading-relaxed"><strong>INCI:</strong> ${dupe.inciProDetail}</p>
+              <p class="leading-relaxed"><strong>Test:</strong> ${dupe.labProDetail}</p>
+            </div>
+          `
+          : `
+            <div class="mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-blush-100/90 to-champagne-100/80 border border-champagne-300 relative overflow-hidden">
+              <div class="pro-blur-content text-xs text-burgundy-900/75 mb-2.5">
+                <p><strong>INCI:</strong> ${dupe.inciProDetail}</p>
+                <p class="mt-1"><strong>Test:</strong> ${dupe.labProDetail}</p>
+              </div>
+              <button type="button" onclick="openProModal('card_inci_lock')" class="w-full py-2 px-3 rounded-xl bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>${dict.lockBtn}</span>
+              </button>
+            </div>
+          `;
+
+        return `
+          <article class="bg-white rounded-3xl p-6 border border-blush-200 shadow-lg shadow-burgundy-900/4 hover:border-burgundy-700/50 transition-all flex flex-col justify-between animate-fade-up" style="animation-delay: ${index * 80}ms">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-blush-100 text-burgundy-800 text-xs font-extrabold">${dupe.badge}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">${dict.inciMatchLabel(dupe.matchPercent)}</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-burgundy-700">${dupe.brand}</span>
+                  <h4 class="font-serif text-xl sm:text-2xl font-bold text-burgundy-900 leading-snug">${dupe.name}</h4>
+                </div>
+                <button onclick="toggleSaveDupe(${index})" class="w-10 h-10 rounded-full border ${isSaved ? 'bg-burgundy-800 border-burgundy-800 text-white' : 'bg-cream border-blush-200 text-burgundy-800 hover:bg-blush-100'} flex items-center justify-center transition-all shrink-0 cursor-pointer">
+                  <i class="fa-${isSaved ? 'solid' : 'regular'} fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="bg-cream rounded-2xl p-3.5 border border-blush-200 flex items-center justify-between mb-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-burgundy-900/55 font-bold block">${dict.altPriceLabel}</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-2xl font-bold text-burgundy-900">${dupe.priceEur} €</span>
+                    <span class="text-xs line-through text-burgundy-900/45">${orig.priceEur} €</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-block bg-burgundy-800 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${dict.saveLabel(savingsAmount, savingsPercent)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs text-burgundy-900/80 bg-blush-50/60 rounded-2xl p-3.5 border border-blush-200/70">
+                <p><strong class="text-burgundy-900">${dict.reviewsLabel}</strong> ${dupe.testAndReviewVerdict}</p>
+                <p><strong class="text-burgundy-900">${dict.prosLabel}</strong> ${(dupe.pros || []).join(' • ')}</p>
+                <p><strong class="text-burgundy-900">${dict.diffLabel}</strong> ${dupe.differences}</p>
+              </div>
+
+              ${proDeepDiveBlock}
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-blush-100 flex items-center justify-between gap-2">
+              <button onclick="openComparisonModal(${index})" class="flex-1 py-2.5 px-4 rounded-xl bg-cream hover:bg-blush-100 border border-blush-200 text-burgundy-900 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                <i class="fa-solid fa-scale-balanced mr-1.5 text-burgundy-700"></i>${dict.compareBtn}
+              </button>
+              <button onclick="toggleSaveDupe(${index})" class="py-2.5 px-4 rounded-xl ${isSaved ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-burgundy-800 hover:bg-burgundy-900 text-white'} font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                ${isSaved ? dict.savedBtn : dict.saveBtn}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openComparisonModal(dupeIndex) {
+      if (!currentSearchResult) return;
+      const dict = t();
+      const orig = currentSearchResult.original;
+      const dupe = currentSearchResult.dupes[dupeIndex];
+      const savings = Math.max(0, Math.round(dupe.savingsEur || (orig.priceEur - dupe.priceEur)));
+
+      const proDeepDiveSection = isProMember
+        ? `
+          <div class="bg-champagne-100/75 border border-champagne-300 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-champagne-600">
+              <i class="fa-solid fa-crown"></i>
+              <span>INCI & Testing (PRO)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-burgundy-900/90 leading-relaxed"><strong>INCI:</strong> ${dupe.inciProDetail}</p>
+            <p class="text-xs sm:text-sm text-burgundy-900/90 leading-relaxed"><strong>Test:</strong> ${dupe.labProDetail}</p>
+          </div>
+        `
+        : `
+          <div class="bg-gradient-to-br from-burgundy-900 to-burgundy-800 text-white rounded-2xl p-5">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-champagne-300 mb-1">
+              <i class="fa-solid fa-lock"></i> ${dict.paywallBadge}
+            </span>
+            <h4 class="font-serif text-lg font-bold">${dict.paywallHeadline}</h4>
+            <p class="text-xs text-blush-100 mt-1">${dict.paywallSub}</p>
+            <button onclick="closeComparisonModal(); openProModal('comparison_modal');" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-champagne-500 hover:bg-champagne-600 text-burgundy-900 font-extrabold text-xs sm:text-sm transition-colors cursor-pointer">
+              👑 ${dict.paywallSubmit}
+            </button>
+          </div>
+        `;
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="mb-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-champagne-600">${dict.compareBtn}</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-900 mt-1">${orig.name} vs. ${dupe.name}</h3>
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-blush-200 mb-5">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-cream border-b border-blush-200">
+                <th class="p-3 font-bold text-burgundy-900/60 w-1/4">—</th>
+                <th class="p-3 font-bold text-burgundy-900 w-3/8">${orig.brand}</th>
+                <th class="p-3 font-bold text-burgundy-800 bg-blush-50 w-3/8">${dupe.brand}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-blush-100">
+              <tr>
+                <td class="p-3 font-semibold text-burgundy-900/70">EUR (€)</td>
+                <td class="p-3 font-serif font-bold text-base">${orig.priceEur} €</td>
+                <td class="p-3 font-serif font-bold text-base text-emerald-700 bg-blush-50/50">${dupe.priceEur} € (-${savings} €)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-burgundy-900/70">INCI</td>
+                <td class="p-3">100%</td>
+                <td class="p-3 font-bold text-burgundy-800 bg-blush-50/50">${dupe.matchPercent}%</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-burgundy-900/70">${dict.origReviewsHeading}</td>
+                <td class="p-3">${orig.viralScore}</td>
+                <td class="p-3 bg-blush-50/50">${dupe.testAndReviewVerdict}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        ${proDeepDiveSection}
+      `;
+
+      const modal = document.getElementById('comparison-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeComparisonModal() {
+      const modal = document.getElementById('comparison-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openProModal(source) {
+      const dict = t();
+      const headline = document.getElementById('paywall-headline');
+      const subheadline = document.getElementById('paywall-subheadline');
+      headline.textContent = source === 'quota_exhausted' ? dict.paywallExhaustedHeadline : dict.paywallHeadline;
+      subheadline.textContent = dict.paywallSub;
+
+      const modal = document.getElementById('pro-paywall-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProModal() {
+      const modal = document.getElementById('pro-paywall-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function processProUpgrade(e) {
+      e.preventDefault();
+      const dict = t();
+      const btn = document.getElementById('pro-activate-btn');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>14,99 €...</span>`;
+
+      setTimeout(() => {
+        isProMember = true;
+        localStorage.setItem('dupe_match_pro_lifetime', 'true');
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        closeProModal();
+        syncSaaSPlanUI();
+        if (currentSearchResult) renderResults(currentSearchResult, lastSearchMode, lastErrorNotice);
+        showToast(dict.proActive, 'fa-crown');
+      }, 900);
+    }
+
+    function toggleSaveDupe(dupeIndex) {
+      if (!currentSearchResult) return;
+      const dict = t();
+      const orig = currentSearchResult.original;
+      const dupe = currentSearchResult.dupes[dupeIndex];
+      const dupeId = `${orig.name}__${dupe.name}`.toLowerCase();
+
+      const existingIdx = savedDupes.findIndex(item => item.id === dupeId);
+      if (existingIdx > -1) {
+        savedDupes.splice(existingIdx, 1);
+      } else {
+        const savings = Math.max(0, Math.round(dupe.savingsEur || (orig.priceEur - dupe.priceEur)));
+        savedDupes.unshift({
+          id: dupeId,
+          dupeName: dupe.name,
+          dupeBrand: dupe.brand,
+          dupePriceEur: dupe.priceEur,
+          origName: orig.name,
+          origBrand: orig.brand,
+          origPriceEur: orig.priceEur,
+          savingsEur: savings,
+          matchPercent: dupe.matchPercent
+        });
+        showToast(dict.savedBtn, 'fa-heart');
+      }
+
+      localStorage.setItem('dupeMatch_saved', JSON.stringify(savedDupes));
+      updateWishlistUI();
+      if (currentSearchResult) renderResults(currentSearchResult, lastSearchMode, lastErrorNotice);
+    }
+
+    function removeSavedDupeById(dupeId) {
+      savedDupes = savedDupes.filter(item => item.id !== dupeId);
+      localStorage.setItem('dupeMatch_saved', JSON.stringify(savedDupes));
+      updateWishlistUI();
+      if (currentSearchResult) renderResults(currentSearchResult, lastSearchMode, lastErrorNotice);
+    }
+
+    function updateWishlistUI() {
+      const dict = t();
+      document.getElementById('wishlist-count-badge').textContent = savedDupes.length;
+      const totalSaved = savedDupes.reduce((sum, item) => sum + Math.max(0, Number(item.savingsEur ?? (item.origPriceEur - item.dupePriceEur)) || 0), 0);
+      document.getElementById('total-saved-amount').textContent = `${Math.round(totalSaved)} €`;
+
+      const container = document.getElementById('wishlist-items-container');
+      if (savedDupes.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-blush-100 text-burgundy-800 flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-burgundy-900 mb-1">${dict.wishlistEmptyTitle}</h3>
+            <p class="text-xs text-burgundy-900/65">${dict.wishlistEmptySub}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedDupes.map(item => {
+        const saved = Math.max(0, Math.round(item.savingsEur ?? (item.origPriceEur - item.dupePriceEur)) || 0);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-blush-200 shadow-2xs flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">${item.matchPercent}% INCI</span>
+                <span class="text-[11px] font-bold text-burgundy-800">-${saved} €</span>
+              </div>
+              <h4 class="font-serif font-bold text-burgundy-900 text-sm">${item.dupeName}</h4>
+              <p class="text-xs text-burgundy-900/70">${item.dupeBrand} • <strong class="text-burgundy-900">${item.dupePriceEur} €</strong></p>
+              <p class="text-[11px] text-burgundy-900/50 mt-1">vs. ${item.origName} (${item.origPriceEur} €)</p>
+            </div>
+            <button onclick="removeSavedDupeById('${item.id.replace(/'/g, "\\'")}')" class="text-burgundy-900/40 hover:text-rose-600 p-1.5 transition-colors cursor-pointer">
+              <i class="fa-solid fa-trash-can text-sm"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWishlistDrawer(open) {
+      const drawer = document.getElementById('wishlist-drawer');
+      const backdrop = document.getElementById('wishlist-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message, iconClass = 'fa-sparkles') {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-champagne-300`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

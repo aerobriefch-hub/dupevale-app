@@ -1,3 +1,4 @@
+
 // Netlify Function: Live Web Search + INCI & Review Dupe Engine for DupeVale (EUR €)
 // Requires environment variable: GEMINI_API_KEY in Netlify Site Settings
 
@@ -84,11 +85,14 @@ Return ONLY compact raw JSON (no markdown, concise 1-sentence values so response
 
     const controller = new AbortController();
     const fetchTimeout = setTimeout(() => controller.abort(), 8500);
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
     const apiResp = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
       signal: controller.signal,
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
@@ -100,20 +104,6 @@ Return ONLY compact raw JSON (no markdown, concise 1-sentence values so response
       })
     });
     clearTimeout(fetchTimeout);
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const apiResp = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: {
-          temperature: 0.2
-        }
-      })
-    });
 
     const apiJson = await apiResp.json().catch(() => ({}));
     if (!apiResp.ok) {

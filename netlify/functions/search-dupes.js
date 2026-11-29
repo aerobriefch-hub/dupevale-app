@@ -1,7 +1,5 @@
-// Netlify Function: Live Web Search + INCI & Review Dupe Engine for DupeVale
+// Netlify Function: Live Web Search + INCI & Review Dupe Engine for DupeVale (EUR €)
 // Requires environment variable: GEMINI_API_KEY in Netlify Site Settings
-
-const { GoogleGenAI } = require("@google/genai");
 
 const LANG_NAMES = {
   es: "Spanish (Español)",
@@ -10,6 +8,15 @@ const LANG_NAMES = {
   fr: "French (Français)",
   de: "German (Deutsch)"
 };
+
+function extractErrorDetails(errPayload, statusCode) {
+  const apiMessage =
+    errPayload?.error?.message ||
+    errPayload?.message ||
+    (typeof errPayload === "string" ? errPayload : "") ||
+    `HTTP ${statusCode}`;
+  return String(apiMessage).slice(0, 260);
+}
 
 exports.handler = async (event) => {
   const headers = {
@@ -28,7 +35,7 @@ exports.handler = async (event) => {
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
     if (!apiKey) {
       return {
         statusCode: 500,
@@ -50,77 +57,103 @@ exports.handler = async (event) => {
       };
     }
 
-    const ai = new GoogleGenAI({ apiKey });
-
     const prompt = `
-You are DupeVale's expert cosmetic chemist, fragrance evaluator, and fashion material analyst with live Google Search access.
-Search the web right now for the product: "${query}".
-
-Find:
-1. Its exact official product name, brand, category, and real current retail price (convert to approximate USD number as "originalPriceUSD" so the frontend converts to EUR cleanly, e.g., if it costs 92 EUR put 100).
-2. The 4 best real-world affordable alternatives ("dupes") available on the market right now.
-3. For each of the 4 dupes, provide:
-   - "brand": real brand name
-   - "name": exact real product name
-   - "priceUSD": numeric retail price in USD (e.g., 16)
-   - "match": integer 80-98 representing INCI/note/material similarity percentage
-   - "inci": detailed active ingredients INCI, fragrance notes, or fabric composition comparison
-   - "testing": wear time, longevity, texture, or clinical/user performance test summary
-   - "reviews": verified customer rating & review consensus from real retailers/communities
-   - "verdict": concise 1-sentence reason to pick this specific alternative
-4. Select "balancedIndex" (0, 1, 2, or 3) pointing to the single most balanced choice between formula accuracy, verified reviews, and price savings, and explain why in "balancedReason".
-
-CRITICAL RULES:
-- Respond STRICTLY in ${targetLanguage} for all descriptive text fields ("category", "balancedReason", "inci", "testing", "reviews", "verdict").
-- Keep "brand" and "name" as their authentic commercial product names.
-- Return ONLY valid raw JSON matching this exact schema (no markdown fences, no commentary):
+Find real current EUR (€) retail price and 4 real affordable dupes for: "${query}".
+Reply STRICTLY in ${targetLanguage} for descriptive fields. Keep real brand & product names.
+Return ONLY compact raw JSON (no markdown, concise 1-sentence values so response is fast):
 {
   "name": "Official Product Name",
-  "category": "Category in ${targetLanguage}",
-  "originalPriceUSD": 120,
+  "category": "Category",
+  "originalPriceEUR": 120,
   "balancedIndex": 0,
-  "balancedReason": "Explanation in ${targetLanguage}",
+  "balancedReason": "Short reason",
   "dupes": [
     {
       "brand": "Brand 1",
       "name": "Product 1",
-      "priceUSD": 22,
+      "priceEUR": 20,
       "match": 94,
-      "inci": "...",
-      "testing": "...",
-      "reviews": "...",
-      "verdict": "..."
+      "inci": "Key shared active ingredients",
+      "testing": "Short wear/performance summary",
+      "reviews": "Short user review consensus",
+      "verdict": "Why pick this dupe"
     }
   ]
 }
 `;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: prompt,
-      config: {
-        tools: [{ googleSearch: {} }],
-        temperature: 0.25
-      }
+    const controller = new AbortController();
+    const fetchTimeout = setTimeout(() => controller.abort(), 8500);
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const apiResp = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        tools: [{ google_search: {} }],
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 900
+        }
+      })
+    });
+    clearTimeout(fetchTimeout);
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const apiResp = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        tools: [{ google_search: {} }],
+        generationConfig: {
+          temperature: 0.2
+        }
+      })
     });
 
-    const rawText = (response.text || "").trim();
-    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    const apiJson = await apiResp.json().catch(() => ({}));
+    if (!apiResp.ok) {
+      const detail = extractErrorDetails(apiJson, apiResp.status);
+      return {
+        statusCode: apiResp.status >= 400 && apiResp.status < 600 ? apiResp.status : 502,
+        headers,
+        body: JSON.stringify({ error: "Gemini API error", details: detail })
+      };
+    }
+
+    const parts = apiJson?.candidates?.[0]?.content?.parts || [];
+    const rawText = parts.map((p) => p.text || "").join("\n").trim();
+    const cleanedText = rawText.replace(/```json|```/gi, "").trim();
+    const jsonMatch = cleanedText.match(/\{[\s\S]*\}/);
+
     if (!jsonMatch) {
-      throw new Error("Model did not return valid JSON");
+      return {
+        statusCode: 502,
+        headers,
+        body: JSON.stringify({ error: "Invalid JSON structure returned by model" })
+      };
     }
 
     const parsed = JSON.parse(jsonMatch[0]);
     if (!parsed || !Array.isArray(parsed.dupes) || parsed.dupes.length < 4) {
-      throw new Error("Incomplete dupes array");
+      return {
+        statusCode: 502,
+        headers,
+        body: JSON.stringify({ error: "Model did not return 4 alternatives" })
+      };
     }
 
-    // Extract live web sources if returned by Google Search grounding
-    const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const chunks = apiJson?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
     const sources = chunks
       .filter((c) => c.web && c.web.uri && c.web.title)
       .slice(0, 4)
       .map((c) => ({ title: c.web.title, url: c.web.uri }));
+
+    const origEur = Math.max(5, Math.round(Number(parsed.originalPriceEUR ?? parsed.originalPriceUSD ?? 89)));
 
     const normalized = {
       id: "live-" + Date.now(),
@@ -128,13 +161,13 @@ CRITICAL RULES:
       sources,
       name: String(parsed.name || query),
       category: { [lang]: String(parsed.category || "Beauty & Luxury") },
-      originalPriceUSD: Math.max(10, Number(parsed.originalPriceUSD) || 120),
+      originalPriceEUR: origEur,
       balancedIndex: Math.min(3, Math.max(0, Number(parsed.balancedIndex) || 0)),
       balancedReason: { [lang]: String(parsed.balancedReason || "") },
       dupes: parsed.dupes.slice(0, 4).map((d) => ({
         brand: String(d.brand || "Alternative"),
         name: String(d.name || "Formula Match"),
-        priceUSD: Math.max(2, Number(d.priceUSD) || 20),
+        priceEUR: Math.max(2, Math.round(Number(d.priceEUR ?? d.priceUSD ?? 19))),
         match: Math.min(99, Math.max(70, Math.round(Number(d.match) || 90))),
         inci: { [lang]: String(d.inci || "") },
         testing: { [lang]: String(d.testing || "") },
